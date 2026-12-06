@@ -87,10 +87,7 @@ pipe = Pipeline([('prep', preprocessor),
 - **Report:** `best_params_` and `best_score_` (the mean CV score at the default cutoff of 0.5).
 - **OOB check:** OOB error = `1 - best_rf.oob_score_`, which is an accuracy-based error. Compare it with the CV accuracy, not the CV F1.
 - **Class imbalance:** handle it with the primary metric (F1) and the tuned cutoff (section 3.2).
-  - **Optional oversampling run:** a second run with random oversampling of the minority class inside an `imblearn` pipeline, so that only the training folds are resampled:
-    `ImbPipeline([('prep', preprocessor), ('ros', RandomOverSampler(random_state=SEED)), ('rf', ...)])`. Repeat the grid search and cutoff search with it. Skip the OOB check for this run, because duplicated rows land in their own OOB sample.
-  - **Keep the test set to one use:** choose between the plain and the oversampled model by their training CV F1 at their tuned cutoffs, **not** by the test set. Evaluate only the chosen model on the test set, and report the CV comparison.
-  - State the option in the report in this form: "Class imbalance (X% positives) was handled by scoring the grid search with F1 and choosing the probability cutoff (C) that maximizes out-of-fold F1 on the training set; [no resampling was used / a random-oversampling run was compared by training CV F1 and the <plain/oversampled> model was kept], so the test set was used only once."
+  - State the option in the report in this form: "Class imbalance (X% positives) was handled by scoring the grid search with F1 and choosing the probability cutoff (C) that maximizes out-of-fold F1 on the training set; no resampling was used, so the test set was used only once."
 
 ## 3. Evaluation
 
