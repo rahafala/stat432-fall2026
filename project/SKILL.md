@@ -155,14 +155,3 @@ Write a short report with these sections. Use one or two sentences per bullet. I
 6. **Interpretation:** the top predictors from permutation importance, their direction, and notes on correlated predictors.
    - *Support:* the permutation-importance bar plot.
 7. **Limitations:** for example, imbalance, rare levels, observational data (no causal claims), a single test split, importance bias, and any choice that was not tuned.
-
-## Checklist before finishing
-- [ ] The response is binary, and the checks in 1.1 (including the leakage check) are reported.
-- [ ] The data were split before any modeling decision; the split is stratified with a fixed seed.
-- [ ] All preprocessing is inside the pipeline, with `handle_unknown='ignore'`.
-- [ ] The skewness check is reported, and the transform decision is stated with its reason.
-- [ ] The grid search was run once with stratified CV, and any best value at the edge of its grid is reported.
-- [ ] The cutoff was chosen on training out-of-fold predictions; the test set was used once.
-- [ ] F1, accuracy, ROC-AUC, and the confusion matrix are all reported.
-- [ ] Interpretation uses permutation importance and predictive (not causal) language.
-- [ ] The report is at most 2 pages and has a limitations section.
